@@ -1,0 +1,15 @@
+CAREER FAIR 
+input of attendees
+categorit - name, course and mode of learning 
+output - ticket number and the input
+list - names
+
+if it the second entry
+
+
+PASSWORD
+checks the input for the following 
+At least 8 characters long - len() inbuilt function to checkt the length 
+Should have at least one uppercase letter string.isSupper() check for uppercase
+Should have at least one number - string.isDigit()
+Should have at least one special character (@ # $%^&*) etc

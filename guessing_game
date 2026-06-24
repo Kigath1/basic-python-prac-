@@ -1,0 +1,56 @@
+import random
+
+name = input("Enter your name: ")
+
+# Step 2: Set up the game
+selectedNumber = random.randint(1, 20)
+max_trial = 3
+trial = 1
+won = False  # Track if they won
+
+# Game intro with your style
+print("\n" + "=" * 50)
+print(f"🎯 Right where i want you, {name}!")
+print(f"   You have {max_trial} trials ONLY")
+print("   Guess it or loose it 😂")
+print("=" * 50)
+
+# Game loop - 3 attempts
+while trial <= max_trial:
+    print(f"\nAttempt {trial}:")  # Matches requirement: "Attempt [number]:"
+    
+    userGuess = int(input("Enter the number you think is right: "))
+    
+    # Check if guess is correct
+    if userGuess == selectedNumber:
+        print(f"\n🎉 Congrats {name}! You won the game")  # EXACT requirement
+        won = True  # Remember they won
+        break  # Stop the game
+    else:
+        # EXACT requirement: "Attempt [number]: No luck, try again"
+        print(f"❌ Attempt {trial}: No luck, try again")
+        
+        # Your fun hints (keep these - they're awesome!)
+        if userGuess > selectedNumber:
+            print("   📈 Overguessing, my friend 🙄 That's too high!")
+        elif userGuess < selectedNumber:
+            print("   📉 Bar's too low 😂 Try a higher number!")
+    
+    # Show remaining attempts (with your style)
+    remaining = max_trial - trial
+    if remaining > 0:
+        print(f"   ⏳ {remaining} trial(s) left")
+    else:
+        print("   ⚠️ This is your LAST chance!")
+    
+    trial = trial + 1
+
+# After the loop - check if they actually lost
+if not won:
+    print(f"\n😢 Oops! You're out of luck, {name}!, Try Again Don't Give Up!")
+    print(f"💡 The lucky number was {selectedNumber}")
+    print("👋 See you next time!")
+
+print("\n" + "=" * 50)
+print("🎮 Game Over!")
+print("=" * 50)
